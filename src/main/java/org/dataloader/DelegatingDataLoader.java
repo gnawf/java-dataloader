@@ -51,7 +51,7 @@ public class DelegatingDataLoader<K, V> extends DataLoader<K, V> {
      * @param <V>        type parameter indicating the type of the data that is returned
      * @return the delegate dataLoader OR just this current one if it's not wrapped
      */
-    public static <K, V> DataLoader<K, V> unwrap(DataLoader<K, V> dataLoader) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> unwrap(DataLoader<K, V> dataLoader) {
         if (dataLoader instanceof DelegatingDataLoader) {
             return ((DelegatingDataLoader<K, V>) dataLoader).getDelegate();
         }

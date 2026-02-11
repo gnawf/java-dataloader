@@ -51,7 +51,7 @@ public interface ValueCache<K, V extends @Nullable Object> {
      *
      * @return the cache store
      */
-    static <K, V> ValueCache<K, V> defaultValueCache() {
+    static <K, V extends @Nullable Object> ValueCache<K, V> defaultValueCache() {
         //noinspection unchecked
         return (ValueCache<K, V>) NoOpValueCache.NOOP;
     }

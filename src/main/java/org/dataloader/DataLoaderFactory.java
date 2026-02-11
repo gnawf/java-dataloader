@@ -1,7 +1,10 @@
 package org.dataloader;
 
 import org.dataloader.annotations.PublicApi;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Objects;
 
 import static org.dataloader.impl.Assertions.nonNull;
 
@@ -10,6 +13,7 @@ import static org.dataloader.impl.Assertions.nonNull;
  */
 @SuppressWarnings("unused")
 @PublicApi
+@NullMarked
 public class DataLoaderFactory {
 
     /**
@@ -21,7 +25,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoader(BatchLoader<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoader(BatchLoader<K, V> batchLoadFunction) {
         return newDataLoader(batchLoadFunction, null);
     }
 
@@ -35,7 +39,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoader(String name, BatchLoader<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoader(String name, BatchLoader<K, V> batchLoadFunction) {
         return newDataLoader(name, batchLoadFunction, null);
     }
 
@@ -48,7 +52,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoader(BatchLoader<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoader(BatchLoader<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -62,7 +66,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoader(String name, BatchLoader<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoader(String name, BatchLoader<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -82,7 +86,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoaderWithTry(BatchLoader<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoaderWithTry(BatchLoader<K, Try<V>> batchLoadFunction) {
         return newDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -98,7 +102,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newDataLoaderWithTry(BatchLoader<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoaderWithTry(BatchLoader<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -115,7 +119,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newDataLoaderWithTry(String name, BatchLoader<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoaderWithTry(String name, BatchLoader<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -128,7 +132,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoader(BatchLoaderWithContext<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoader(BatchLoaderWithContext<K, V> batchLoadFunction) {
         return newDataLoader(batchLoadFunction, null);
     }
 
@@ -141,7 +145,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoader(BatchLoaderWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoader(BatchLoaderWithContext<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -155,7 +159,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoader(String name, BatchLoaderWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoader(String name, BatchLoaderWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -175,7 +179,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newDataLoaderWithTry(BatchLoaderWithContext<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoaderWithTry(BatchLoaderWithContext<K, Try<V>> batchLoadFunction) {
         return newDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -191,7 +195,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newDataLoaderWithTry(BatchLoaderWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoaderWithTry(BatchLoaderWithContext<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -208,7 +212,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newDataLoaderWithTry(String name, BatchLoaderWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newDataLoaderWithTry(String name, BatchLoaderWithContext<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -221,7 +225,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoader(MappedBatchLoader<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoader(MappedBatchLoader<K, V> batchLoadFunction) {
         return newMappedDataLoader(batchLoadFunction, null);
     }
 
@@ -234,7 +238,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoader(MappedBatchLoader<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoader(MappedBatchLoader<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -247,7 +251,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoader(String name, MappedBatchLoader<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoader(String name, MappedBatchLoader<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -268,7 +272,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoader<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoader<K, Try<V>> batchLoadFunction) {
         return newMappedDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -284,7 +288,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoader<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoader<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -301,7 +305,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoaderWithTry(String name, MappedBatchLoader<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoaderWithTry(String name, MappedBatchLoader<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -314,7 +318,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoader(MappedBatchLoaderWithContext<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoader(MappedBatchLoaderWithContext<K, V> batchLoadFunction) {
         return newMappedDataLoader(batchLoadFunction, null);
     }
 
@@ -327,7 +331,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoader(MappedBatchLoaderWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoader(MappedBatchLoaderWithContext<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -341,7 +345,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoader(String name, MappedBatchLoaderWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoader(String name, MappedBatchLoaderWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -361,7 +365,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoaderWithContext<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoaderWithContext<K, Try<V>> batchLoadFunction) {
         return newMappedDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -377,7 +381,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoaderWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoaderWithTry(MappedBatchLoaderWithContext<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -394,7 +398,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newMappedDataLoaderWithTry(String name, MappedBatchLoaderWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedDataLoaderWithTry(String name, MappedBatchLoaderWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -407,7 +411,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoader(BatchPublisher<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoader(BatchPublisher<K, V> batchLoadFunction) {
         return newPublisherDataLoader(batchLoadFunction, null);
     }
 
@@ -420,7 +424,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoader(BatchPublisher<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoader(BatchPublisher<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -434,7 +438,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoader(String name, BatchPublisher<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoader(String name, BatchPublisher<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -454,7 +458,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisher<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisher<K, Try<V>> batchLoadFunction) {
         return newPublisherDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -470,7 +474,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisher<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisher<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -487,7 +491,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoaderWithTry(String name, BatchPublisher<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoaderWithTry(String name, BatchPublisher<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -500,7 +504,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoader(BatchPublisherWithContext<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoader(BatchPublisherWithContext<K, V> batchLoadFunction) {
         return newPublisherDataLoader(batchLoadFunction, null);
     }
 
@@ -513,7 +517,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoader(BatchPublisherWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoader(BatchPublisherWithContext<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -527,7 +531,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoader(String name, BatchPublisherWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoader(String name, BatchPublisherWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -547,7 +551,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisherWithContext<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisherWithContext<K, Try<V>> batchLoadFunction) {
         return newPublisherDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -563,7 +567,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newPublisherDataLoaderWithTry(BatchPublisher)
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisherWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoaderWithTry(BatchPublisherWithContext<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -580,7 +584,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newPublisherDataLoaderWithTry(BatchPublisher)
      */
-    public static <K, V> DataLoader<K, V> newPublisherDataLoaderWithTry(String name, BatchPublisherWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newPublisherDataLoaderWithTry(String name, BatchPublisherWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -593,7 +597,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisher<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisher<K, V> batchLoadFunction) {
         return newMappedPublisherDataLoader(batchLoadFunction, null);
     }
 
@@ -606,7 +610,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisher<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisher<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -620,7 +624,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoader(String name, MappedBatchPublisher<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoader(String name, MappedBatchPublisher<K, V> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -640,7 +644,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisher<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisher<K, Try<V>> batchLoadFunction) {
         return newMappedPublisherDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -656,7 +660,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisher<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisher<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -673,7 +677,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newDataLoaderWithTry(BatchLoader)
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(String name, MappedBatchPublisher<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(String name, MappedBatchPublisher<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -686,7 +690,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisherWithContext<K, V> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisherWithContext<K, V> batchLoadFunction) {
         return newMappedPublisherDataLoader(batchLoadFunction, null);
     }
 
@@ -699,7 +703,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisherWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoader(MappedBatchPublisherWithContext<K, V> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -713,7 +717,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoader(String name, MappedBatchPublisherWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoader(String name, MappedBatchPublisherWithContext<K, V> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
@@ -733,7 +737,7 @@ public class DataLoaderFactory {
      * @param <V>               the value type
      * @return a new DataLoader
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisherWithContext<K, Try<V>> batchLoadFunction) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisherWithContext<K, Try<V>> batchLoadFunction) {
         return newMappedPublisherDataLoaderWithTry(batchLoadFunction, null);
     }
 
@@ -749,7 +753,7 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newMappedPublisherDataLoaderWithTry(MappedBatchPublisher)
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisherWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(MappedBatchPublisherWithContext<K, Try<V>> batchLoadFunction, @Nullable DataLoaderOptions options) {
         return mkDataLoader(null, batchLoadFunction, options);
     }
 
@@ -766,11 +770,11 @@ public class DataLoaderFactory {
      * @return a new DataLoader
      * @see #newMappedPublisherDataLoaderWithTry(MappedBatchPublisher)
      */
-    public static <K, V> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(String name, MappedBatchPublisherWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
+    public static <K, V extends @Nullable Object> DataLoader<K, V> newMappedPublisherDataLoaderWithTry(String name, MappedBatchPublisherWithContext<K, Try<V>> batchLoadFunction, DataLoaderOptions options) {
         return mkDataLoader(nonNull(name), batchLoadFunction, options);
     }
 
-    static <K, V> DataLoader<K, V> mkDataLoader(@Nullable String name, Object batchLoadFunction, @Nullable DataLoaderOptions options) {
+    static <K, V extends @Nullable Object> DataLoader<K, V> mkDataLoader(@Nullable String name, Object batchLoadFunction, @Nullable DataLoaderOptions options) {
         return new DataLoader<>(name, batchLoadFunction, options);
     }
 
@@ -781,7 +785,7 @@ public class DataLoaderFactory {
      * @param <V> the value type
      * @return a new {@link Builder} of a data loader
      */
-    public static <K, V> Builder<K, V> builder() {
+    public static <K, V extends @Nullable Object> Builder<K, V> builder() {
         return new Builder<>();
     }
 
@@ -793,7 +797,7 @@ public class DataLoaderFactory {
      * @param dataLoader the {@link DataLoader} to copy values from into the builder
      * @return a new {@link Builder} of a data loader
      */
-    public static <K, V> Builder<K, V> builder(DataLoader<K, V> dataLoader) {
+    public static <K, V extends @Nullable Object> Builder<K, V> builder(DataLoader<K, V> dataLoader) {
         return new Builder<>(dataLoader);
     }
 
@@ -803,9 +807,9 @@ public class DataLoaderFactory {
      * @param <K> the key type
      * @param <V> the value type
      */
-    public static class Builder<K, V> {
-        String name;
-        Object batchLoadFunction;
+    public static class Builder<K, V extends @Nullable Object> {
+        @Nullable String name;
+        @Nullable Object batchLoadFunction;
         DataLoaderOptions options = DataLoaderOptions.newDefaultOptions();
 
         Builder() {
@@ -873,8 +877,8 @@ public class DataLoaderFactory {
         }
 
         public DataLoader<K, V> build() {
+            Objects.requireNonNull(batchLoadFunction, "batchLoadFunction is required");
             return mkDataLoader(name, batchLoadFunction, options);
         }
     }
 }
-

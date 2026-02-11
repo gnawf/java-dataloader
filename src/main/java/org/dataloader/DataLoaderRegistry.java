@@ -175,7 +175,7 @@ public class DataLoaderRegistry {
      * @param dataLoader the data loader to register
      * @return the data loader instance that was registered
      */
-    public <K, V> DataLoader<K, V> registerAndGet(String key, DataLoader<?, ?> dataLoader) {
+    public <K, V extends @Nullable Object> DataLoader<K, V> registerAndGet(String key, DataLoader<?, ?> dataLoader) {
         dataLoaders.put(key, nameAndInstrumentDL(key, instrumentation, dataLoader));
         return Objects.requireNonNull(getDataLoader(key));
     }
@@ -198,7 +198,7 @@ public class DataLoaderRegistry {
      * @return a data loader
      */
     @SuppressWarnings("unchecked")
-    public <K, V> DataLoader<K, V> computeIfAbsent(final String key,
+    public <K, V extends @Nullable Object> DataLoader<K, V> computeIfAbsent(final String key,
                                                    final Function<String, DataLoader<?, ?>> mappingFunction) {
         return (DataLoader<K, V>) dataLoaders.computeIfAbsent(key, (k) -> {
             DataLoader<?, ?> dl = mappingFunction.apply(k);
@@ -255,7 +255,7 @@ public class DataLoaderRegistry {
      * @return a data loader or null if it's not present
      */
     @SuppressWarnings("unchecked")
-    public <K, V> @Nullable DataLoader<K, V> getDataLoader(String key) {
+    public <K, V extends @Nullable Object> @Nullable DataLoader<K, V> getDataLoader(String key) {
         return (DataLoader<K, V>) dataLoaders.get(key);
     }
 
